@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  # Application autonome avec MongoDB intégré
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: food-express-app
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      - "27017:27017"
+    environment:
+      PORT: 8080
+      JWT_SECRET: ${JWT_SECRET:-your-secret-jwt-key-change-in-production}
+      MONGO_URI: mongodb://localhost:27017/food-express
+      MONGO_URL: mongodb://localhost:27017/food-express
+      NODE_ENV: production
+    volumes:
+      - mongodb_data:/data/db
+      - ./api-server:/app/api-server
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:8080/', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  mongodb_data:
+    driver: local
+

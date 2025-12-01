@@ -1,0 +1,228 @@
+openapi: 3.0.0
+info:
+  title: Food Express API
+  description: API for Food Express application including authentication, users, restaurants, and menus management
+  version: "1.0.0"
+
+servers:
+  - url: http://localhost:8080
+    description: Local server
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    User:
+      type: object
+      properties:
+        _id:
+          type: string
+        email:
+          type: string
+        username:
+          type: string
+        role:
+          type: string
+          enum: [user, admin]
+        answer:
+          type: string
+    RegisterRequest:
+      type: object
+      required:
+        - email
+        - username
+        - password
+        - role
+        - answer
+      properties:
+        email:
+          type: string
+        username:
+          type: string
+        password:
+          type: string
+        role:
+          type: string
+        answer:
+          type: string
+    LoginRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+    AuthResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+        token:
+          type: string
+        user:
+          $ref: '#/components/schemas/User'
+    Restaurant:
+      type: object
+      properties:
+        _id:
+          type: string
+        name:
+          type: string
+        address:
+          type: string
+        phone:
+          type: string
+        opening_hours:
+          type: string
+    CreateRestaurantRequest:
+      type: object
+      required:
+        - name
+        - address
+        - phone
+        - opening_hours
+      properties:
+        name:
+          type: string
+        address:
+          type: string
+        phone:
+          type: string
+        opening_hours:
+          type: string
+    Menu:
+      type: object
+      properties:
+        _id:
+          type: string
+        restaurant_id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+        category:
+          type: string
+    CreateMenuRequest:
+      type: object
+      required:
+        - restaurant_id
+        - name
+        - price
+      properties:
+        restaurant_id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+        category:
+          type: string
+    UpdateMenuRequest:
+      type: object
+      properties:
+        restaurant_id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+        category:
+          type: string
+    UpdateRestaurantRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        address:
+          type: string
+        phone:
+          type: string
+        opening_hours:
+          type: string
+    UpdateUserRequest:
+      type: object
+      properties:
+        email:
+          type: string
+        username:
+          type: string
+        role:
+          type: string
+    ResetPasswordRequest:
+      type: object
+      required:
+        - email
+        - newPassword
+        - answer
+      properties:
+        email:
+          type: string
+        newPassword:
+          type: string
+        answer:
+          type: string
+    ApiResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+    UsersResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        totalUsers:
+          type: integer
+        users:
+          type: array
+          items:
+            $ref: '#/components/schemas/User'
+    RestaurantsResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        totalCount:
+          type: integer
+        currentPage:
+          type: integer
+        totalPages:
+          type: integer
+        restaurants:
+          type: array
+          items:
+            $ref: '#/components/schemas/Restaurant'
+    MenusResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        totalCount:
+          type: integer
+        currentPage:
+          type: integer
+        totalPages:
+          type: integer
+        menus:
+          type: array
+          items:
+            $ref: '#/components/schemas/Menu'
+
+paths: {}
